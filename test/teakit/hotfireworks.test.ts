@@ -27,6 +27,7 @@ describe("Hot Fireworks", () => {
 
     await commands.run("/damage @s 1 minecraft:on_fire");
     await runtime.wait(2_000, { timeoutMs: 4_000 });
+    await commands.assert("/execute if items entity @s container.* minecraft:firework_rocket[count=2]");
 
     await commands.assert("/execute if entity @s");
     await expect(() => world.block({ x: 0, y: 79, z: 0 })).toEventuallyEqual(
